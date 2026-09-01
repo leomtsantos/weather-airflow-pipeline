@@ -27,6 +27,9 @@ Apache Airflow
       v
  PostgreSQL
 ```
+### Diagrama da arquitetura
+
+![Arquitetura do Weather Airflow Pipeline](docs/architecture.png)
 
 ## Tecnologias utilizadas
 
@@ -143,6 +146,11 @@ default_args = {
     "retry_delay": timedelta(minutes=1),
 }
 ```
+### DAG em execução
+
+A DAG é composta pelas tasks `extract`, `validate` e `load`, executadas de forma sequencial pelo Apache Airflow.
+
+![DAG weather_pipeline no Apache Airflow](docs/airflow-dag.png)
 
 ## Tratamento de falhas
 
@@ -171,7 +179,7 @@ Após restaurar a URL correta, o pipeline voltou a executar normalmente.
 ### 1. Clone o repositório
 
 ``` bash
-git clone <URL_DO_REPOSITORIO>
+git clone https://github.com/leomtsantos/weather-airflow-pipeline.git
 cd weather-airflow-pipeline
 ```
 
@@ -240,6 +248,12 @@ ORDER BY date DESC;
 
 A consulta calcula a temperatura e a umidade médias por cidade e por
 dia.
+
+### Dados carregados no PostgreSQL
+
+Após a execução da DAG, os registros coletados pela API e validados pelo pipeline ficam disponíveis na tabela `weather_data`.
+
+![Dados meteorológicos armazenados no PostgreSQL](docs/postgres-result.png)
 
 ## Persistência dos dados
 
